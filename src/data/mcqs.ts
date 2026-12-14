@@ -1,0 +1,291 @@
+import type { McqQuestion } from '../types';
+
+export const MCQ_QUESTIONS: McqQuestion[] = [
+  {
+    id: 'mcq-1',
+    chapterNumber: 1,
+    chapterTitle: 'Introduction to Matplotlib',
+    difficulty: 'Beginner',
+    question: 'Which statement is the universal Python convention for importing Matplotlib’s pyplot interface?',
+    options: [
+      'import pyplot as matplotlib',
+      'import matplotlib.pyplot as plt',
+      'from plt import matplotlib',
+      'include matplotlib.pyplot',
+    ],
+    correctIndex: 1,
+    explanation:
+      'By universal Python convention, the pyplot submodule of Matplotlib is imported using "import matplotlib.pyplot as plt", allowing concise calls like plt.plot() and plt.show().',
+  },
+  {
+    id: 'mcq-2',
+    chapterNumber: 1,
+    chapterTitle: 'Introduction to Matplotlib',
+    difficulty: 'Beginner',
+    question: 'In Matplotlib’s object hierarchy, what is the difference between a Figure and an Axes?',
+    options: [
+      'Figure is the X-axis line, whereas Axes is the Y-axis line.',
+      'Figure is the entire canvas/window container, whereas Axes is the individual plotting region inside it.',
+      'Axes contains multiple Figures, whereas Figure holds only tick marks.',
+      'Figure and Axes are completely identical synonyms.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'A Figure is the top-level canvas that can hold one or more Axes (subplots). Each Axes is the actual plotting region containing X and Y Axis objects, data curves, titles, and legends.',
+  },
+  {
+    id: 'mcq-3',
+    chapterNumber: 2,
+    chapterTitle: 'Types of Plots',
+    difficulty: 'Beginner',
+    question: 'Which Matplotlib function is most appropriate for plotting a continuous plasma drug concentration-time curve?',
+    options: ['plt.hist()', 'plt.plot()', 'plt.bar()', 'plt.boxplot()'],
+    correctIndex: 1,
+    explanation:
+      'plt.plot() connects ordered continuous measurements over time, clearly visualizing absorption, peak concentration (Cmax), and elimination slopes.',
+  },
+  {
+    id: 'mcq-4',
+    chapterNumber: 2,
+    chapterTitle: 'Types of Plots',
+    difficulty: 'Beginner',
+    question: 'How does a Histogram (plt.hist()) fundamentally differ from a Bar Chart (plt.bar())?',
+    options: [
+      'Histograms plot discrete named categories with gaps; bar charts plot continuous intervals without gaps.',
+      'Histograms group a single continuous variable into contiguous bins (touching bars); bar charts compare discrete categories with separated bars.',
+      'Histograms require two continuous variables X and Y; bar charts require only one.',
+      'Histograms can only display percentages, whereas bar charts display counts.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'A histogram visualizes the frequency distribution of one continuous variable (e.g., tablet weights) across contiguous bins, while a bar chart compares separate discrete categories (e.g., Drug A vs. Drug B).',
+  },
+  {
+    id: 'mcq-5',
+    chapterNumber: 2,
+    chapterTitle: 'Types of Plots',
+    difficulty: 'Intermediate',
+    question: 'Which plot is best suited to evaluate the linear Beer-Lambert relationship between UV absorbance and standard drug concentration?',
+    options: ['Box Plot — plt.boxplot()', 'Histogram — plt.hist()', 'Scatter Plot — plt.scatter()', 'Pie Chart — plt.pie()'],
+    correctIndex: 2,
+    explanation:
+      'plt.scatter() plots paired (X, Y) observations as unconnected points, making linear correlation, slope consistency, and anomalous calibration standards immediately visible.',
+  },
+  {
+    id: 'mcq-6',
+    chapterNumber: 2,
+    chapterTitle: 'Types of Plots',
+    difficulty: 'Intermediate',
+    question: 'In a Box Plot (plt.boxplot()), what does the Interquartile Range (IQR) represent?',
+    options: [
+      'Maximum value minus Minimum value',
+      'Third quartile minus First quartile (Q3 − Q1), spanning the middle 50% of observations',
+      'Mean plus or minus one Standard Deviation',
+      'The difference between Median and Minimum',
+    ],
+    correctIndex: 1,
+    explanation:
+      'IQR = Q3 − Q1 measures the spread of the central 50% of data (the height of the rectangular box) and is robust against extreme outliers.',
+  },
+  {
+    id: 'mcq-7',
+    chapterNumber: 2,
+    chapterTitle: 'Types of Plots',
+    difficulty: 'Intermediate',
+    question: 'According to Tukey’s standard box plot rule, a tablet disintegration measurement is flagged as a high outlier when it exceeds:',
+    options: ['Q3 + 1.0 × IQR', 'Q3 + 1.5 × IQR', 'Median + 2.0 × IQR', 'Q1 + 1.5 × IQR'],
+    correctIndex: 1,
+    explanation:
+      'Standard box plots define the upper fence as Q3 + 1.5 × IQR and lower fence as Q1 − 1.5 × IQR. Points beyond either fence are plotted individually as outlier symbols ("fliers").',
+  },
+  {
+    id: 'mcq-8',
+    chapterNumber: 3,
+    chapterTitle: 'Plot Customization',
+    difficulty: 'Beginner',
+    question: 'Which parameter inside plt.plot() controls the pattern of the plotted line (such as dashed "--" or dotted ":")?',
+    options: ['marker', 'linestyle', 'linewidth', 'edgecolor'],
+    correctIndex: 1,
+    explanation:
+      'The linestyle (or ls) parameter specifies solid ("-"), dashed ("--"), dotted (":"), or dash-dot ("-.") line styles.',
+  },
+  {
+    id: 'mcq-9',
+    chapterNumber: 3,
+    chapterTitle: 'Plot Customization',
+    difficulty: 'Beginner',
+    question: 'What happens if you call plt.savefig("curve.png") AFTER calling plt.show()?',
+    options: [
+      'Matplotlib saves a higher-resolution 600 DPI image automatically.',
+      'Matplotlib saves a blank/empty image because plt.show() clears the active figure.',
+      'Python raises a ModuleNotFoundError.',
+      'The file is saved in CSV format instead of PNG.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'plt.show() displays and resets the current figure canvas. Always call plt.savefig("curve.png", bbox_inches="tight") BEFORE plt.show().',
+  },
+  {
+    id: 'mcq-10',
+    chapterNumber: 3,
+    chapterTitle: 'Plot Customization',
+    difficulty: 'Intermediate',
+    question: 'Why should you call plt.figure(figsize=(8, 4.5)) BEFORE calling plt.plot(x, y)?',
+    options: [
+      'Calling plt.figure() after plt.plot() creates a second new empty figure instead of resizing the existing plot.',
+      'Matplotlib refuses to import without an explicit figsize.',
+      'figsize only works on histograms if called afterward.',
+      'It automatically calculates Cmax and Tmax.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'plt.figure() instantiates a new figure canvas. Calling it after plt.plot() leaves your original plot at default size and spawns an unwanted blank figure.',
+  },
+  {
+    id: 'mcq-11',
+    chapterNumber: 4,
+    chapterTitle: 'Pharmaceutical Dataset Visualization',
+    difficulty: 'Intermediate',
+    question: 'In an Oral vs. Intravenous (IV) Bolus concentration-time comparison, why does the IV curve start at its highest value at t = 0 hours?',
+    options: [
+      'Because IV drugs are absorbed more slowly from the stomach.',
+      'Because the entire IV bolus dose enters systemic circulation immediately without an absorption phase.',
+      'Because Matplotlib always forces the first point of a dashed line to the top.',
+      'Because IV drugs are never eliminated by the kidneys.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'IV bolus administration delivers the entire dose directly into the bloodstream at t = 0, so observed Cmax occurs at Tmax = 0 h followed strictly by distribution/elimination decline.',
+  },
+  {
+    id: 'mcq-12',
+    chapterNumber: 4,
+    chapterTitle: 'Pharmaceutical Dataset Visualization',
+    difficulty: 'Intermediate',
+    question: 'Given Python lists time and conc, which expression correctly calculates observed Tmax?',
+    codeSnippet: 'cmax = max(conc)\ntmax = ???',
+    options: [
+      'max(time)',
+      'time[conc.index(cmax)]',
+      'conc[time.index(cmax)]',
+      'sum(time) / len(conc)',
+    ],
+    correctIndex: 1,
+    explanation:
+      'conc.index(cmax) returns the exact index position of the peak concentration, and time[...] retrieves the matching sampling time at that index.',
+  },
+  {
+    id: 'mcq-13',
+    chapterNumber: 4,
+    chapterTitle: 'Pharmaceutical Dataset Visualization',
+    difficulty: 'Intermediate',
+    question: 'Drug X has 60 ADR reports among 7,500 exposed patients. What is its normalized ADR reporting rate per 1,000 exposed patients?',
+    options: ['0.008 per 1,000', '4.5 per 1,000', '8.0 per 1,000', '12.5 per 1,000'],
+    correctIndex: 2,
+    explanation:
+      'Normalized ADR Rate = (60 ÷ 7,500) × 1,000 = 0.008 × 1,000 = 8.0 ADR reports per 1,000 exposed patients.',
+  },
+  {
+    id: 'mcq-14',
+    chapterNumber: 4,
+    chapterTitle: 'Pharmaceutical Dataset Visualization',
+    difficulty: 'Beginner',
+    question: 'Why can comparing raw ADR report counts across drugs be scientifically misleading?',
+    options: [
+      'Because bar charts cannot display numbers larger than 100.',
+      'Because widely prescribed drugs have larger exposed patient populations and naturally accumulate more raw reports even at low risk rates.',
+      'Because raw counts are always measured in milligrams.',
+      'Because Python rounds raw counts down to zero.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Ignoring the denominator (exposed patient population) introduces volume bias. Normalizing per 1,000 exposed patients enables fair signal comparison.',
+  },
+  {
+    id: 'mcq-15',
+    chapterNumber: 4,
+    chapterTitle: 'Pharmaceutical Dataset Visualization',
+    difficulty: 'Intermediate',
+    question: 'In a drug dissolution profile chart, which Matplotlib command draws a horizontal 80% dissolution reference line across the plot?',
+    options: [
+      'plt.axvline(80, linestyle="--")',
+      'plt.axhline(80, linestyle="--")',
+      'plt.ylim(80)',
+      'plt.bar(80)',
+    ],
+    correctIndex: 1,
+    explanation:
+      'plt.axhline(y) draws a horizontal reference line across the entire Axes at the specified Y-value (80%), whereas plt.axvline(x) draws a vertical line.',
+  },
+  {
+    id: 'mcq-16',
+    chapterNumber: 5,
+    chapterTitle: 'Scientific Interpretation of Plots',
+    difficulty: 'Intermediate',
+    question: 'What is the very FIRST step in the Five-Step Protocol for reading scientific graphs?',
+    options: [
+      'Immediately declare which drug is clinically superior.',
+      'Inspect the title, axes labels, measurement units, and scale/origin.',
+      'Delete all outlier points from the dataset.',
+      'Compute a regression p-value before looking at the axes.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Step 1 is always inspecting axes, units, and scales (e.g., whether Y starts at 0 or uses a log scale) so every subsequent observation is grounded accurately.',
+  },
+  {
+    id: 'mcq-17',
+    chapterNumber: 5,
+    chapterTitle: 'Scientific Interpretation of Plots',
+    difficulty: 'Advanced',
+    question: 'A scatter plot shows a strong positive correlation (r = 0.92) between pharmacy sales of Vitamin D and seasonal flu clinic visits. Which statement is scientifically sound?',
+    options: [
+      'Vitamin D tablets directly cause influenza infections.',
+      'Influenza directly causes patients to manufacture Vitamin D.',
+      'Both variables increase together in the dataset (strong positive association), likely due to a seasonal confounder; correlation alone does not establish causation.',
+      'The scatter plot is invalid because r must be negative.',
+    ],
+    correctIndex: 2,
+    explanation:
+      'A core rule of Step 5 (supported vs. unsupported claims) is that correlation on a scatter plot never by itself proves causation—confounding variables like winter seasonality often explain both trends.',
+  },
+  {
+    id: 'mcq-18',
+    chapterNumber: 6,
+    chapterTitle: 'Common Programming Errors',
+    difficulty: 'Beginner',
+    question: 'Which Python error is raised when executing the code below?',
+    codeSnippet: 'time = [0, 1, 2, 3, 4]\nconc = [0, 3, 6, 5]\nplt.plot(time, conc)',
+    options: ['ModuleNotFoundError', 'NameError', 'ValueError', 'IndentationError'],
+    correctIndex: 2,
+    explanation:
+      'Matplotlib raises ValueError: x and y must have same first dimension, because time has 5 items while conc has only 4 items.',
+  },
+  {
+    id: 'mcq-19',
+    chapterNumber: 6,
+    chapterTitle: 'Common Programming Errors',
+    difficulty: 'Beginner',
+    question: 'Why does calling plt.legend() sometimes fail to display any curve names even when two curves were plotted?',
+    options: [
+      'Because plt.grid(True) disables legends.',
+      'Because the plt.plot() calls did not include label="..." keyword arguments.',
+      'Because Matplotlib only allows legends on histograms.',
+      'Because plt.legend() must be called before import matplotlib.pyplot as plt.',
+    ],
+    correctIndex: 1,
+    explanation:
+      'plt.legend() reads the label="..." strings attached to each plotted series. Without label arguments, no legend entries exist to display.',
+  },
+  {
+    id: 'mcq-20',
+    chapterNumber: 6,
+    chapterTitle: 'Common Programming Errors',
+    difficulty: 'Intermediate',
+    question: 'Running "plt.plot(Time, conc)" when your list was defined as "time = [0, 1, 2]" triggers which exception?',
+    options: ['TypeError', 'NameError', 'ValueError', 'ZeroDivisionError'],
+    correctIndex: 1,
+    explanation:
+      'Python identifiers are strictly case-sensitive. Referencing undefined "Time" instead of defined "time" raises NameError: name "Time" is not defined.',
+  },
+];
